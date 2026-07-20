@@ -1,0 +1,42 @@
+@import "open-props/style";
+
+@import "open-props/normalize";
+@import "open-props/buttons";
+
+@import "open-props/palette";
+@import "open-props/oklch-hues";
+/* map-libre styles */
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+:root {
+  --palette-hue: var(--hue-indigo);
+  --palette-hue-rotate-by: 1;
+  --palette-chroma: 0.9;
+}
+
+* {
+  padding: var(--size-fluid-0);
+  margin: var(--size-fluid-0);
+  box-sizing: border-box;
+  font-family: var(--font-sans);
+}
+
+body,
+html {
+    height: 100vh;
+    background-color: var(--color-13);
+}
+
+section {
+    padding: var(--size-fluid-2);
+}
+
+.map-base {
+  min-height: 55vh;
+  height: calc(var(--size-2) * 92);
+  margin-top: var(--size-fluid-2);
+}
+
+.map-popup {
+  color: var(--color-16);
+}
