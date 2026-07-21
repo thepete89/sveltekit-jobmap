@@ -7,7 +7,7 @@
 
     let radius = $state(60);
     let center: [number, number] = [10.888190141924497, 49.90224719972119];
-    let jobs = $derived(data.jobsearchResult);
+    let jobs = $derived(data.jobs);
     $inspect(jobs);
 </script>
 
@@ -15,9 +15,8 @@
     <h1>Jobmap of Doom</h1>
     <Map {radius} {center}>
         {#each jobs as job}
-            {const location = job.stellenlokationen[0]}
-            <Marker lnglat={[location.laenge, location.breite]} >
-                <Popup class="map-popup" offset={32}>{job.firma} - {job.stellenangebotsTitel}</Popup>
+            <Marker lnglat={[job.lng, job.lat]} color={job.color} >
+                <Popup class="map-popup" offset={32}>{job.firm} - {job.title}</Popup>
             </Marker>
         {/each}
     </Map>
