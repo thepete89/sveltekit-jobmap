@@ -5,8 +5,6 @@
 
 @import "open-props/palette";
 @import "open-props/oklch-hues";
-/* map-libre styles */
-@import "maplibre-gl/dist/maplibre-gl.css";
 
 :root {
   --palette-hue: var(--hue-indigo);

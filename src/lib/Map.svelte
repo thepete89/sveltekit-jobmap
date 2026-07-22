@@ -1,17 +1,29 @@
-<script lang="ts">
-    import { MapLibre, GeoJSONSource, FillLayer, LineLayer } from "svelte-maplibre-gl";
-    import { circle, type Units } from "@turf/turf";
-    import { type StyleSpecification } from "maplibre-gl";
+<script lang="ts" module>
     import type { Snippet } from "svelte";
+    
+    type JobDescription = {
+        title: string,
+        firm: string,
+        lat: number,
+        lng: number,
+        color?: string
+    };
 
-    type Props = {
+    export type MapProps = {
         children?: Snippet,
         radius: number,
         center: [number, number],
+        jobs: JobDescription[],
         rest?: any[]
     };
+</script>
 
-    let { children, radius, center, ...rest }: Props = $props();
+<script lang="ts">
+    import { Map, TileLayer, GeoJSON, Marker, Popup } from "sveaflet";
+    import { MarkerCluster } from 'sveaflet-markercluster';
+    import { circle, type Units } from "@turf/turf";
+    
+    let { children, radius, center, jobs, ...rest }: MapProps = $props();
     const radiusOptions: {
         steps: number,
         units: Units
@@ -20,32 +32,36 @@
         units: "kilometres" 
     };
     let circleData = $derived.by(() => circle(center, radius, radiusOptions));
-    const mapStyle: StyleSpecification = {
-                    version: 8,
-                    sources: {
-                        'raster-tiles': {
-                            type: 'raster',
-                            tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
-                            tileSize: 256,
-                            minzoom: 0,
-                            maxzoom: 19,
-                            attribution: "© OpenStreetMap contributors",
-                        }
-                    },
-                    layers: [
-                        {
-                            id: 'simple-tiles',
-                            type: 'raster',
-                            source: 'raster-tiles',
-                        }
-                    ]
-    };
 </script>
 
-<MapLibre class="map-base" style={mapStyle} {center} zoom={8}>
-    <GeoJSONSource data={circleData}>
-        <FillLayer paint={{"fill-color": "#8CCFFF", "fill-opacity": 0.2}} />
-        <LineLayer paint={{"line-color": "#0094FF", "line-width": 1}} />
-    </GeoJSONSource>
-    {@render children?.()}
-</MapLibre> 
+<div class="map-base">
+    <Map options={{ center: center, zoom: 8 }}>
+        <!--
+            <GeoJSONSource data={circleData}>
+                <FillLayer paint={{"fill-color": "#8CCFFF", "fill-opacity": 0.2}} />
+                <LineLayer paint={{"line-color": "#0094FF", "line-width": 1}} />
+            </GeoJSONSource>
+        -->
+        <TileLayer url={"https://tile.openstreetmap.org/{z}/{x}/{y}.png"} 
+            options={{
+                maxZoom: 18,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }}
+        />
+        <GeoJSON json={circleData} options={{
+            stroke: true,
+            color: "#0094ff",
+            weight: 1,
+            fill: true,
+            fillColor: "#8ccfff",
+            fillOpacity: 0.2
+        }} />
+        <MarkerCluster options={{}}>
+            {#each jobs as job}
+                <Marker latLng={[job.lat, job.lng]} color={job.color} >
+                    <Popup class="map-popup">{job.firm} - {job.title}</Popup>
+                </Marker>
+            {/each}
+        </MarkerCluster>
+    </Map> 
+</div>

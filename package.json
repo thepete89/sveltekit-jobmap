@@ -23,9 +23,9 @@
 	"dependencies": {
 		"@turf/turf": "^7.3.5",
 		"@types/geojson": "^7946.0.16",
-		"maplibre-gl": "^5.24.0",
 		"open-props": "^1.7.23",
-		"svelte-maplibre-gl": "^2.1.0",
+		"sveaflet": "^0.1.5",
+		"sveaflet-markercluster": "^0.0.3",
 		"temporal-polyfill": "^1.0.1"
 	}
 }

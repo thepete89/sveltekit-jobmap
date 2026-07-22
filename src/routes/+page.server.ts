@@ -37,7 +37,7 @@ export const load: PageServerLoad = async ({ fetch }) => {
     requestUrl.searchParams.append("angebotsart", "1");
     requestUrl.searchParams.append("berufsfeld", "Softwareentwicklung und Programmierung");
     requestUrl.searchParams.append("wo", "Bamberg");
-    requestUrl.searchParams.append("umkreis", "25");
+    requestUrl.searchParams.append("umkreis", "60");
     requestUrl.searchParams.append("zeitarbeit", "false");
     requestUrl.searchParams.append("size", "500");
     const jobsrequest = await fetch(requestUrl, {
