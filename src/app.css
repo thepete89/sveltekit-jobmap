@@ -38,3 +38,10 @@ section {
 .map-popup {
   color: var(--color-16);
 }
+
+.map-icon {
+  min-width: 36px;
+  min-height: 36px;
+  background-color: transparent;
+  border: none;
+}
